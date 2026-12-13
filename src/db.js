@@ -16,13 +16,13 @@ export const pool = mysql.createPool({
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 export async function migrate() {
-  const file = process.env.SCHEMA_FILE || path.resolve(here, '../../db/schema.sql');
-  const sql = fs.readFileSync(file, 'utf8');
-  const statements = sql.split(/;\s*(?:\r?\n|$)/).map((s) => s.replace(/^\s*--.*$/gm, '').trim()).filter(Boolean);
-  for (const st of statements) await pool.query(st);
-  for (const a of config.apps) {
-    await pool.query('INSERT INTO apps (id, name) VALUES (?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name)', [a.id, a.name]);
-  }
+  // const file = process.env.SCHEMA_FILE || path.resolve(here, '../../db/schema.sql');
+  // const sql = fs.readFileSync(file, 'utf8');
+  // const statements = sql.split(/;\s*(?:\r?\n|$)/).map((s) => s.replace(/^\s*--.*$/gm, '').trim()).filter(Boolean);
+  // for (const st of statements) await pool.query(st);
+  // for (const a of config.apps) {
+  //   await pool.query('INSERT INTO apps (id, name) VALUES (?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name)', [a.id, a.name]);
+  // }
 }
 
 export async function audit(actor, app, action, detail) {
